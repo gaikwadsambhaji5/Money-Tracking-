@@ -1,6 +1,6 @@
 {
-  "name": "PaisaTrack — Personal Finance Vault",
-  "short_name": "PaisaTrack",
+  "name": "Money Tracking — Personal Finance Vault",
+  "short_name": "Money Tracking",
   "description": "Private offline-first expense and EMI tracker.",
   "start_url": "./",
   "scope": "./",

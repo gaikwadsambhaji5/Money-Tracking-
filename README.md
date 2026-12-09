@@ -1,4 +1,4 @@
-# PaisaTrack — iPhone-first personal finance tracker
+# Money Tracking — iPhone-first personal finance tracker
 
 A static, offline-first PWA starter designed around the iPhone 15 Plus. It is intended to be hosted on GitHub Pages and added to the iPhone Home Screen.
 
@@ -47,12 +47,12 @@ Google's official instructions:
 3. In repository **Settings → Pages**, deploy from the `main` branch and `/ (root)`.
 4. Open the GitHub Pages URL in Safari on your iPhone.
 5. Create a unique master passphrase with at least 12 characters. Do not forget it: there is no password reset because the app does not hold a copy of your encryption key.
-6. Open **Settings → Google Sheets sync**, paste the OAuth Client ID and tap **Connect Google**. Approve the requested access. The app creates a new spreadsheet named `PaisaTrack — Encrypted Finance Vault` and stores the Sheet ID locally.
+6. Open **Settings → Google Sheets sync**, paste the OAuth Client ID and tap **Connect Google**. Approve the requested access. The app creates a new spreadsheet named `Money Tracking — Encrypted Finance Vault` and stores the Sheet ID locally.
 7. Keep that Sheet private. Save the Sheet ID separately so you can enter it on a replacement device together with the same Google account and passphrase.
 
 ## 3. Add to iPhone Home Screen
 
-In Safari, open your GitHub Pages URL → Share → **Add to Home Screen**. Open PaisaTrack from the new Home Screen icon. The first visit requires internet; the app shell is then cached for offline opening.
+In Safari, open your GitHub Pages URL → Share → **Add to Home Screen**. Open Money Tracking from the new Home Screen icon. The first visit requires internet; the app shell is then cached for offline opening.
 
 ## 4. Add your details in this order
 
@@ -66,7 +66,7 @@ In Safari, open your GitHub Pages URL → Share → **Add to Home Screen**. Open
 
 - All changes are encrypted locally immediately.
 - While a valid Google access token is active, changes are also pushed to the Sheet.
-- Google browser access tokens expire. When sync stops, open Settings and tap **Connect / Sync** again.
+- The Google browser access token is intentionally kept only in memory, not in localStorage. After closing/reopening the app, open Settings and tap **Sync now** to request a fresh token. The app now uses an empty OAuth prompt so Google should not ask for consent again after the first approval, provided your Google account session is still active. Google may still request sign-in verification if its session expires or a security check is needed. A static browser-only app cannot securely keep a refresh token or perform background refresh; that requires a backend authorization-code flow.
 - When using the same Sheet on another device, enter the Sheet ID, connect the same Google account and use the same master passphrase. A newer remote vault is downloaded; otherwise the local vault is uploaded.
 - Avoid editing the Sheet manually. It stores one encrypted record set in the `Vault` tab.
 
