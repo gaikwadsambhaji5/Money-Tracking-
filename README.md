@@ -12,7 +12,11 @@ A static, offline-first PWA starter designed around the iPhone 15 Plus. It is in
 - Weekly default graph, monthly, yearly and custom-date views.
 - Activity search and CSV export; encrypted JSON backup and restore.
 - PWA shell caching for offline access to the app interface.
-- Optional local WebAuthn/passkey prompt, when supported by Safari.
+- Optional one-tap vault unlock using a passkey PRF extension on supported iOS/Safari versions. The passkey wraps the existing encryption key; the master passphrase remains the recovery option.
+- Face ID/passkey verification to reveal individual bank/card balances for 10 seconds.
+- Editable expenses/income with payment method changes, soft deletion, restore, and an encrypted audit/history log.
+- Transfers between cash/bank accounts, recorded as transfers rather than expenses.
+- EMI payment methods: cash, UPI, debit card, credit card, direct bank transfer, and other; debit-card EMIs map to a linked bank account; credit-card EMIs increase card outstanding.
 - Encrypted sync to a Google Sheet using Google Identity Services and the Sheets API.
 
 ## Important security limits
@@ -76,7 +80,8 @@ In Safari, open your GitHub Pages URL → Share → **Add to Home Screen**. Open
 - No actual payment initiation, automatic bank debit or card issuer integration.
 - No guaranteed physical-device-only restriction; a native iOS app plus a backend with device attestation would be required for a stronger device-bound model.
 - No server-side conflict resolution for simultaneous edits from multiple devices. Use one device at a time and sync before switching devices.
-- Face ID/passkey is an optional browser prompt, not a replacement for the vault passphrase or a server-verified device binding.
+- Face ID vault unlock uses the WebAuthn PRF extension where available (Safari 18+ support is documented by WebKit). If PRF is unavailable, passphrase unlock remains available. iOS can use the device passcode as a user-verification fallback; this is not Face ID-only enforcement. Passkeys may sync through iCloud Keychain, so it is not a guarantee of one-physical-iPhone-only access.
+- Balance reveals use a passkey user-verification prompt and hide again after 10 seconds; they also hide immediately when the app moves to the background.
 - Credit card statement display is an estimated next bill date and due date based on the configured billing day and due-days interval; it is not an issuer-generated statement.
 
 ## Testing before entering real financial data
