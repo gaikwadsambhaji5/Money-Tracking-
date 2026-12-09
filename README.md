@@ -13,10 +13,10 @@ A static, offline-first PWA starter designed around the iPhone 15 Plus. It is in
 - Activity search and CSV export; encrypted JSON backup and restore.
 - PWA shell caching for offline access to the app interface.
 - Optional one-tap vault unlock using a passkey PRF extension on supported iOS/Safari versions. The passkey wraps the existing encryption key; the master passphrase remains the recovery option.
-- Face ID/passkey verification to reveal individual bank/card balances for 10 seconds.
+- One Face ID/passkey verification reveals all account balances, credit limits, outstanding balances and available credit for up to 2 minutes; leaving or closing the app locks the vault and hides them immediately.
 - Editable expenses/income with payment method changes, soft deletion, restore, and an encrypted audit/history log.
 - Transfers between cash/bank accounts, recorded as transfers rather than expenses.
-- EMI payment methods: cash, UPI, debit card, credit card, direct bank transfer, and other; debit-card EMIs map to a linked bank account; credit-card EMIs increase card outstanding.
+- EMI payment methods: cash, UPI, debit card, credit card, direct bank transfer, and other account. UPI/direct-bank plans select a specific saved bank account; debit-card plans select the debit card and the bank account funding it; credit-card plans increase that card's outstanding.
 - Encrypted sync to a Google Sheet using Google Identity Services and the Sheets API.
 
 ## Important security limits
@@ -81,8 +81,9 @@ In Safari, open your GitHub Pages URL → Share → **Add to Home Screen**. Open
 - No guaranteed physical-device-only restriction; a native iOS app plus a backend with device attestation would be required for a stronger device-bound model.
 - No server-side conflict resolution for simultaneous edits from multiple devices. Use one device at a time and sync before switching devices.
 - Face ID vault unlock uses the WebAuthn PRF extension where available (Safari 18+ support is documented by WebKit). If PRF is unavailable, passphrase unlock remains available. iOS can use the device passcode as a user-verification fallback; this is not Face ID-only enforcement. Passkeys may sync through iCloud Keychain, so it is not a guarantee of one-physical-iPhone-only access.
-- Balance reveals use a passkey user-verification prompt and hide again after 10 seconds; they also hide immediately when the app moves to the background.
-- Credit card statement display is an estimated next bill date and due date based on the configured billing day and due-days interval; it is not an issuer-generated statement.
+- The first balance reveal in a session uses passkey user verification and reveals all account/card balances for up to 2 minutes. The app locks when it is sent to the background or navigated away from; reopening requires vault unlock again.
+- Credit cards can store a preferred bill-payment bank account and route (for example, an Axis credit card paid through CRED / UPI from an SBI account). Recording a bill payment reduces the selected bank account and the card outstanding; it does not initiate a real payment. Credit card statement display is an estimated next bill date and due date based on the configured billing day and due-days interval; it is not an issuer-generated statement.
+- EMI plans can be closed to stop future ledger instalments or deleted from the plan list. Deletion is recorded in the encrypted audit history; already-posted instalments remain in transaction history.
 
 ## Testing before entering real financial data
 
