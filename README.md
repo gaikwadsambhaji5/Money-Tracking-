@@ -19,3 +19,15 @@ Do not delete the Google Sheet, clear Safari website data, or create a new vault
 - Google may still require a fresh access token after it expires. The update prevents the app's automatic background lock from clearing the active vault during the OAuth popup.
 - Face ID availability depends on iOS Safari and passkey support. The passkey prompt may allow device passcode as a fallback.
 - Never publish a Google Client Secret.
+
+
+## Additional features in this update
+
+- A gear icon is now visible in the top bar and opens Settings directly.
+- Income transactions have a separate **Income source / website** selector: Shutterstock, Adobe Stock, Vecteezy, Envato, Pond5, Depositphotos, Magnific, Pixta, and Other income.
+- The platform that paid you is stored separately from the account or cash wallet where the payment was received.
+- The Home dashboard includes **Monthly income by website**, with a month selector, monthly total, per-platform totals, and share bars.
+- Income source is shown in Activity and included in transaction CSV exports.
+- Older income transactions without a source remain intact and are grouped as unclassified in the report.
+
+The new `incomeSource` field is saved inside the existing encrypted local vault and included in the existing encrypted Google Sheets Vault sync. This update does not create new plaintext spreadsheet tabs or change the Google Sheet ID or encrypted vault format.
