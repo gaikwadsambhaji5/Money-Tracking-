@@ -1,12 +1,21 @@
-# Money Tracking — Settings screen fix
+# Money Tracking — Google Sync and Balance Visibility Fix
 
-This update restores the missing Settings view and adds safe defaults for older encrypted vault data where `settings` or other arrays may be missing or null. It preserves the existing local vault storage key, encrypted Google Sheet format, and account / transaction data.
+This update addresses two issues in the existing GitHub Pages app:
+
+1. Google OAuth can temporarily background iOS Safari. The app now avoids locking and clearing the in-memory vault while the Google sign-in popup is active, and guards Google sync paths against a missing/locked vault or missing `settings` object. If the OAuth flow is left in the background for two minutes, the app locks for safety.
+2. Balance visibility is now separate from the two-minute Face ID/passkey authorization window. First reveal asks for passkey verification; tapping any visible balance hides all balances immediately. Tapping again during the remaining two-minute authorization window reveals them without another verification. Leaving the app or closing it locks the vault and clears the authorization window.
 
 ## Install
-1. Extract this package.
-2. Upload all five files in this folder to the root of the existing `Money-Tracking-` GitHub repository.
-3. Replace files with matching names and commit the change.
-4. Open the GitHub Pages URL in Safari and refresh.
-5. If the old screen is still cached, close the Home Screen app, open the website in Safari, refresh once, then relaunch the Home Screen app.
+1. Extract this ZIP.
+2. Open the existing `Money-Tracking-` repository on GitHub.
+3. Choose **Add file → Upload files**.
+4. Upload all five files in this folder to the repository root, replacing files with the same names.
+5. Commit the changes.
+6. On iPhone, open the GitHub Pages address in Safari, refresh, then close and reopen the Home Screen app.
 
-The Settings page includes Google OAuth Client ID, Sheet ID, Connect Google, Sync now, copy Sheet ID, passkey setup, passphrase change, encrypted backup/restore, CSV export, and lock controls. Never add a Google Client Secret to the repository.
+Do not delete the Google Sheet, clear Safari website data, or create a new vault. The encrypted storage key and Google Sheet data format are unchanged.
+
+## Notes
+- Google may still require a fresh access token after it expires. The update prevents the app's automatic background lock from clearing the active vault during the OAuth popup.
+- Face ID availability depends on iOS Safari and passkey support. The passkey prompt may allow device passcode as a fallback.
+- Never publish a Google Client Secret.
